@@ -1,0 +1,19 @@
+# 1. Create a new directory and enter it
+mkdir my-ai-agent-repo && cd my-ai-agent-repo
+
+# 2. Initialize the local git repo
+git init
+
+# 3. Create a file with random values (configuration or data)
+cat <<EOF > data_config.json
+{
+  "project_name": "Multi-Agent-Framework",
+  "version": "1.0.4",
+  "agent_id": "$(head /dev/urandom | tr -dc A-Z0-9 | head -c 8)",
+  "entropy_seed": $(($RANDOM % 10000)),
+  "status": "initialized"
+}
+EOF
+
+# 4. Create the repo on GitHub (Public)
+gh repo create my-ai-agent-repo --public --source=. --remote=origin --push
